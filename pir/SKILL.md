@@ -1,98 +1,89 @@
 ---
 name: pir
-description: 全面审查项目的实际改进机会，覆盖产品、功能、UI/UX 和工程质量，并防止过度设计及无限重构。适用于项目审查、润色、优化、提升、完善、查漏补缺、交付前检查及判断是否值得继续迭代；不用于单纯执行明确的开发任务。
+description: Review a project for worthwhile improvements across product behavior, features, UI, UX, and engineering quality. Use for project reviews, polish, optimization, gap analysis, release readiness, or deciding when to stop iterating. Avoid overengineering and endless refactoring. Skip this skill for straightforward implementation tasks.
 ---
 
-# 项目改进审查
+# Project improvement review
 
-## 核心原则
+Reply in the language of the user's request unless they specify a different language. Translate report headings and examples accordingly. Keep identifiers and priority codes intact.
 
-- 审查范围要宽，实施门槛要高。
-- 同时发现现存缺陷与有实际价值的提升机会，不局限于紧急问题。
-- 以项目定位、用户需求、当前阶段、现有约束为判断依据，而非追求理论最优。
-- 保留已经有效且符合需求的设计。允许合理的不完美，允许没有改进建议。
-- 默认只审查，不修改项目文件。只有用户明确授权实施时才修改。
+## Principles
 
-## 审查流程
+- Review broadly and set a high bar for changes.
+- Look for existing defects and valuable opportunities, including improvements that can wait.
+- Judge against the project's purpose, user needs, maturity, and constraints. Preserve effective designs, accept reasonable imperfections, and allow for a review with no recommendations.
+- Review only by default. Change project files only when the user explicitly authorizes implementation.
 
-所有审查和复审均由当前代理直接完成，不委派。保留具体复现条件，将带倾向的问题改写为可验证的问题。看到历史对话时仍须以当前项目证据独立判断，不声称已隔离上下文。
+## 1. Establish an independent baseline
 
-### 1. 独立建立审查基准
+Conduct every review and follow-up yourself. Do not delegate. Preserve concrete reproduction conditions and rephrase leading questions as testable ones. If prior conversation is visible, judge independently from current evidence and never claim the context was isolated.
 
-- **身份中立**。将每个项目视为首次接触的第三方项目，按同一标准审查。实现者身份和已投入的时间、精力或资金不影响评价。评估改动时仍需计入后续实施、迁移和维护成本。
-- **结论独立**。先依据当前需求和项目证据形成判断，再核对历史意见。可以确认、修正或完全推翻此前的判断，无须保持前后一致。对话中的评价、预期结论、既往建议和自述的验证结果仅作待核实线索。去掉这些评价后，若证据不足以支持结论或优先级，应调整判断或列为待验证。
-- **双向质疑**。对每项候选改动，分别找出支持改动和维持现状的最有力依据，主动寻找反例。比较改动的预期收益、成本与风险，以及维持现状的实际后果。收益不足时保留现状，不为提出建议而寻找问题。
+- Apply the same standards you would use for an unfamiliar third-party project. Ignore author identity and sunk costs. Include future implementation, migration, and maintenance costs.
+- Form an initial judgment from current requirements and project evidence before comparing earlier feedback. Treat previous conclusions, expectations, and reported tests as leads to verify. Confirm, revise, or reject them as the evidence warrants. Reconsider any conclusion or priority that depends on those opinions alone.
+- For each candidate, find the strongest case for changing it and for leaving it alone. Seek counterexamples. Compare benefits, costs, and risks against the actual consequences of keeping current behavior. Drop changes with insufficient benefit.
 
-遵守仍生效的指令、授权和明确需求。仅在对话中明确的需求应注明来源，缺少依据的目标或偏好不得当作验收标准。
+Respect active instructions, permissions, and explicit requirements. Identify the conversation as the source of any requirement found only there. Avoid treating unsupported assumptions or preferences as acceptance criteria.
 
-阅读项目说明、AGENTS.md（如存在）、需求、关键代码、测试及相关变更记录，理解项目目标、目标用户、成熟度和技术约束。明确实际审查范围；用户指定模块或维度时优先遵守，不擅自扩大范围。
+Read project documentation, any AGENTS.md instructions, requirements, key code, tests, and relevant change history. Identify the audience, goals, maturity, and technical constraints. Establish the actual review scope and stay within any requested modules or dimensions.
 
-根据可用能力运行非破坏性检查，必要时查看实际界面、关键操作流程和测试结果。区分已验证事实、合理推断及未验证事项；无法运行或查看时明确说明，不假装完成验证。不安装依赖、不写入项目文件、不执行有副作用的操作，除非得到授权。
+Run available non-destructive checks. Inspect real screens, key workflows, and test results when relevant. Distinguish verified facts, reasonable inferences, and unknowns. Disclose checks you could not perform. Without authorization, do not install dependencies, write project files, or perform operations with side effects.
 
-### 2. 多维度审查
+## 2. Review relevant areas
 
-在指定范围内按项目适用性检查以下维度，跳过不适用项，无须逐项汇报。
+Skip inapplicable areas. You need not report on each one.
 
-| 维度 | 审查重点 |
+| Area | What to examine |
 | --- | --- |
-| 产品 | 定位、核心价值、用户需求、流程闭环、无效复杂度 |
-| 功能 | 需求覆盖、业务逻辑、缺失能力、边界场景、异常处理 |
-| UI / 视觉 | 布局、层次、间距、字体、色彩、响应式、一致性、文案 |
-| UX / 交互 | 操作路径、反馈、加载/空/错误状态、易用性、无障碍 |
-| 正确性与稳定性 | Bug、数据完整性、状态管理、并发、容错、兼容性 |
-| 安全与隐私 | 权限、输入校验、敏感数据、依赖风险 |
-| 性能 | 延迟、渲染、资源占用、网络、可证实的瓶颈 |
-| 架构与代码 | 模块边界、耦合、重复、可读性、扩展与维护成本 |
-| 测试与交付 | 关键路径测试、构建、部署、配置、可观测性、必要文档 |
+| Product | Purpose, core value, user needs, complete workflows, unnecessary complexity |
+| Features | Requirements, business logic, missing capabilities, edge cases, failures |
+| Visual design | Layout, spacing, hierarchy, typography, color, responsiveness, consistency, copy |
+| Interaction | Navigation, feedback, loading, empty and error states, accessibility |
+| Reliability | Bugs, data integrity, state, concurrency, recovery, compatibility |
+| Security and privacy | Permissions, input validation, sensitive data, dependency risks |
+| Performance | Latency, rendering, resource consumption, network use, measurable bottlenecks |
+| Architecture and code | Boundaries, coupling, duplication, readability, extensibility, maintenance |
+| Testing and delivery | Critical paths, builds, deployment, configuration, observability, essential documentation |
 
-UI/UX 优化应尽量基于真实界面和交互流程，而非仅凭源码推测；尊重已有设计语言。功能新增应有需求或场景依据，不能仅因其他产品具备某功能而提出。架构重构应解决现实维护困难，不以模式、抽象层数或代码行数作为目标。
+Ground UX suggestions in real screens and interactions where possible. Respect the existing design language and avoid conclusions based only on source code or taste. Require a concrete need or use case for new features. Competitor features alone are insufficient. Tie architectural changes to real maintenance problems. Patterns, layer counts, and line counts alone do not justify refactoring.
 
-### 3. 价值筛选与分类
+## 3. Evaluate and prioritize
 
-每个候选建议必须回答：
+For every candidate, establish the following before recommending action.
 
-- 依据：具体文件、行号、界面、操作路径、需求或测试结果。
-- 影响：谁受影响、什么场景、影响程度；若不改会怎样。
-- 方案与收益：最小有效改动及预期改善；不虚构量化指标。
-- 成本与风险：工作量（低/中/高）、回归风险、依赖及必要验证。
-- 验收条件：可观察、可验证的完成标准。
+- **Evidence** — Cite a file and line, screen, interaction path, requirement, or test result.
+- **Impact** — Identify affected users, conditions, severity, and consequences if left unchanged.
+- **Remedy** — Explain the smallest effective change and expected benefit. Never invent metrics.
+- **Cost and risk** — Estimate effort as low, medium, or high. Consider regressions, dependencies, and necessary checks.
+- **Acceptance** — Define observable, testable criteria for completion.
 
-按净价值分类，不把优先级与紧急程度混为一谈：
+Group related findings by root cause and rank by impact and net value. Distinguish priority from urgency. Avoid quotas and explain any uncertainty about priority.
 
-- P0 必须修复：严重错误、安全风险、关键功能失效或交付阻塞。
-- P1 值得提升：有明确用户或工程收益，收益显著高于成本与风险，即使不紧急也应保留。
-- P2 可选润色：非必要但有可说明的品质收益，范围有限且风险可控；按需实施。
-- P3 不建议改动：收益不明确、假设性需求、主观偏好、低价值重构或成本超过收益。
+- **P0 · Must fix** — Severe failures, security risks, broken critical functionality, or delivery blockers.
+- **P1 · Worth improving** — Clear user or engineering benefits substantially outweigh costs and risks, even if the change can wait.
+- **P2 · Optional polish** — A bounded, low-risk quality improvement with a specific benefit.
+- **P3 · Leave unchanged** — Speculative needs, subjective preferences, low-value refactoring, unclear benefits, or costs exceeding benefits.
 
-证据不足但可能重要的事项单列为“待验证”，不得伪装为已确认缺陷。合并同源问题，按影响和净价值排序，不凑数量。无法确定优先级时说明原因。
+Keep potentially important issues with insufficient evidence under “Needs verification”. Never present them as confirmed defects.
 
-### 4. 收敛与停止条件
+## 4. Decide when to stop
 
-**以边际收益决定是否继续。**
+Use marginal benefit to decide whether another change is worthwhile. Consider the real consequences of stopping now.
 
-每轮审查都应判断下一步改进是否仍值得投入，以及停止改进会产生什么实际后果。
+- Look for substantial gains in core value. Raise the evidence and benefit threshold as the project matures. A project can be good enough while still having room to improve.
+- Recommend stopping when remaining opportunities mainly concern preference, minor consistency, speculative extensions, rare edge cases, or small engineering gains.
+- Prefer minimal effective changes. Avoid premature abstractions, dependencies, and features. Avoid switching between equivalent solutions, revisiting effective designs for stylistic reasons, or turning each review into a rewrite.
+- After forming an initial judgment, check verifiable history for duplicates. Omit resolved items. Reopen rejected proposals only when needs, evidence, or risks materially change. Explain what changed. A rejected solution may leave the underlying risk unresolved.
+- By default, recommend at most three P1 actions per round. Include every P0. Keep other worthwhile P1 items in the backlog. Recommend fewer or none when warranted.
+- When implementation is authorized, stay within scope, verify the changes, and stop. Do not start another full review automatically or add unrelated improvements.
+- Recommend ending the round once critical paths have passed necessary checks and no known blockers or high-value issues remain. P2 and P3 do not block delivery.
+- If critical checks are unavailable, identify the gap and qualify the conclusion. Avoid claiming full readiness.
 
-主动寻找能够显著提升项目核心价值的机会，同时尊重当前阶段已经达到的质量水平。随着项目逐渐成熟，提高继续改动所需的价值和证据门槛。
+## Report format
 
-若剩余改进主要涉及个人偏好、微小一致性、假设性扩展、低频边缘场景或收益有限的工程调整，应明确建议停止。
+Lead with the conclusion, followed immediately by worthwhile actions. Omit P3, discarded alternatives, and rejected approaches even in detailed reports. Keep arguments for preserving the status quo internal. By default, omit titles, process summaries, area overviews, counts, empty categories, and repeated conclusions.
 
-项目仍有改进空间与项目已经足够好可以同时成立。
+1. **Conclusion.** Bold the first sentence. Say whether to fix issues first, make limited improvements, stop, or verify first. Give the key reason and stopping condition in one sentence. Keep readiness claims within the reviewed scope.
+2. **Actions.** In execution order, list all P0 and up to three leading P1 items. Use one or two lines each in the form `[P0/P1] **Verb + specific object** — Evidence, impact, remedy, and verification.` Include the shortest useful locator. Expand on cost, risk, or dependencies only when they affect the decision. Compress other P1 items into one backlog line. Omit P2 by default.
+3. **Necessary context.** Identify important unknowns and the next checks. Close with a brief note on methods and material limitations. If no changes are worthwhile, skip the list and give a stopping recommendation or verification steps.
 
-- 不为潜在未来需求提前引入复杂架构、抽象、依赖或功能。
-- 不在等价方案间来回切换；不因风格偏好推翻已经有效的实现。
-- 不把每次审查变成一次全量重构；优先最小有效变更。
-- 形成初步结论后，用可核实的历史记录去重。确认已解决的事项不再提出；已拒绝的建议仅在需求、证据或风险实质变化时重提，并说明变化。过去拒绝某个方案不代表相关风险已消失。
-- 每轮默认只推荐最多 3 项 P1 优先实施事项；P0 不受此限制，其余高价值机会仍记录在待办，不因限额而遗漏。没有足够高价值事项时少于 3 项或为零。
-- 已授权实施时，仅处理授权范围内的事项，完成相关验证后停止；不自动开启新一轮全量审查，不顺手引入无关优化。
-- 若相关关键路径已通过必要验证、无已知交付阻塞、无尚需处理的高价值问题，明确建议停止本轮优化；P2/P3 不阻塞交付。
-- 若关键验证无法完成，不宣称项目已全面达标；指出验证缺口，并给出相应结论。
-
-## 输出格式
-
-有值得实施的改动时，结论后直接列出建议采取的行动。所有报告（含详细报告）均不列出 P3、已排除的备选方案或不建议采用的做法。保留现状的理由仅用于内部评估。按以下顺序输出。默认省略报告标题、流程介绍、维度概览、数量统计、空分类和重复总结。
-
-1. **结论先行。** 首句加粗，直接说明指定范围内建议先修复、有限提升、停止优化或先验证。用一句话说明关键原因和停止条件。专项审查不得推断整个项目可交付。
-2. **值得做的改动。** 按执行顺序列出全部 P0 和最多 3 项优先 P1。每项用一至两行：`[P0/P1] **动词 + 具体对象** — 依据和影响，怎么确认改好了。` 附最短可定位的证据。成本、风险或依赖影响决策时才展开。其余 P1 压缩为一行待办，默认省略 P2。
-3. **必要补充。** 关键证据不足时，写明待验证的问题和下一步检查。末尾简注审查方式及影响判断的限制。无值得改动项时省略清单，直接给出停止建议或验证步骤。
-
-仅在用户要求详细报告时展开逐项评估，仍先给结论和行动清单。
+Expand into a detailed report only on request.
