@@ -47,16 +47,16 @@ $pir What should I fix before making this repository public on GitHub?
 ```
 
 ```text
-$pir Review only the mobile checkout flow. Can users retry a failed payment?
+$pir Review only mobile sign-in. Can users retry after a timeout?
 ```
 
 ## Example review
 
-For a fictional checkout app, the second prompt might produce this report.
+For a fictional mobile sign-in flow, the second prompt might produce this report.
 
-> **Fix payment retries before shipping.** Once users can retry on the same screen after a timeout, you can stop this round of changes.
+> **Fix sign-in retries first.** After a timeout, users must reload the page to sign in again.
 >
-> [P0] **Re-enable the payment button** — At `Checkout.tsx:48`, the button stays disabled after a timeout. Reset the submission state in a `finally` block. Simulate a timeout, confirm the button becomes active, and verify that retrying sends exactly one new request.
+> [P0] **Re-enable the sign-in button** — In `Login.tsx:42`, clear the busy state when the request times out. Simulate a timeout, confirm the button becomes active without a reload, and verify that one tap sends exactly one new request.
 
 ## License
 
