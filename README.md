@@ -2,61 +2,31 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A collection of skills for Codex. Install each skill separately.
+To install a skill, copy its entire directory into your agent's skills directory.
 
-## [pir](pir/SKILL.md) · Project improvement review
+## [completion-notify](completion-notify/SKILL.md)
 
-What should you fix before shipping? When is it safe to stop polishing?
-
-`pir` reviews your project against its goals, code, and available test results. It looks for problems in product behavior, usability, and engineering quality. By default, it leaves your files untouched.
-
-The report lists release blockers (P0), recommends up to three high-value improvements (P1), and explains how to verify each fix. It flags anything that still needs evidence.
-
-## Install pir
-
-[Download the ZIP](https://github.com/chunqiuyiyu/skills/archive/refs/heads/main.zip) and extract it, or clone the repository. Open a terminal in the folder containing this README. The commands below preserve any existing installation.
-
-### Windows PowerShell
-
-```powershell
-$skills = Join-Path $HOME '.codex/skills'
-New-Item -ItemType Directory -Force -Path $skills | Out-Null
-if (Test-Path "$skills/pir") { throw 'pir already exists. Check your installation before replacing it.' }
-Copy-Item -Recurse ./pir "$skills/pir"
-```
-
-### macOS / Linux
-
-```sh
-mkdir -p ~/.codex/skills
-if [ -e ~/.codex/skills/pir ]; then
-  echo 'pir already exists. Check your installation before replacing it.'
-else
-  cp -R ./pir ~/.codex/skills/pir
-fi
-```
-
-If you use a custom `CODEX_HOME`, substitute that directory for `$HOME/.codex` or `~/.codex` above. Restart Codex and open the project you want to review.
-
-## Try it
-
-`pir` replies in the language of your request unless you specify another language.
+For agents with local shell access, including Codex, Claude Code, and OpenCode on Windows, macOS, or Linux. Automatic playback depends on skill activation and local audio support.
 
 ```text
-$pir What should I fix before making this repository public on GitHub?
+Run the tests, fix any failures, and play a sound when done.
 ```
+
+## [dev-handoff](dev-handoff/SKILL.md)
+
+Two agent sessions sharing the same working directory in Codex, Claude Code, or OpenCode. In two Codex windows, switch sessions at each handoff.
+
+1. Architect — `$dev-handoff Design a retry flow for sign-in timeouts.`
+2. Developer at `READY` — `$dev-handoff Execute`
+3. Architect at `REVIEW_REQUIRED` — `$dev-handoff Review`
+
+## [project-improvement-review](project-improvement-review/SKILL.md)
+
+Codex with access to the project workspace. Reviews the project without editing files by default.
 
 ```text
-$pir Review only mobile sign-in. Can users retry after a timeout?
+$project-improvement-review What should I fix before making this repository public on GitHub?
 ```
-
-## Example review
-
-For a fictional mobile sign-in flow, the second prompt might produce this report.
-
-> **Fix sign-in retries first.** After a timeout, users must reload the page to sign in again.
->
-> [P0] **Re-enable the sign-in button** — In `Login.tsx:42`, clear the busy state when the request times out. Simulate a timeout, confirm the button becomes active without a reload, and verify that one tap sends exactly one new request.
 
 ## License
 

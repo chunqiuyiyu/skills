@@ -1,5 +1,5 @@
 ---
-name: pir
+name: project-improvement-review
 description: Review projects for defects and worthwhile improvements across product, UX, and engineering. Use for reviews, polish, gap analysis, release readiness, or deciding when to stop iterating. Skip standalone implementation tasks.
 ---
 
